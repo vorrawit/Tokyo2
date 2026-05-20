@@ -1,0 +1,820 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tokyo & Kamakura Trip 2026</title>
+    
+    <!-- Fonts: Inter for English/Numbers, Noto Sans Thai for Thai text -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Noto+Sans+Thai:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'Noto Sans Thai', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#f0fdfa',
+                            100: '#ccfbf1',
+                            500: '#14b8a6', // Teal
+                            600: '#0d9488',
+                            900: '#134e4a',
+                        },
+                        japan: {
+                            red: '#ef4444',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        body {
+            -webkit-font-smoothing: antialiased;
+            background-color: #f8fafc;
+        }
+        
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1; 
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1; 
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8; 
+        }
+
+        /* Timeline Line */
+        .timeline-line::before {
+            content: '';
+            position: absolute;
+            left: 24px;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background-color: #e2e8f0;
+            z-index: 0;
+        }
+        @media (max-width: 768px) {
+            .timeline-line::before {
+                left: 20px;
+            }
+        }
+
+        /* Hide scrollbar for horizontal scroll areas */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+<body class="text-slate-800">
+
+    <!-- Toast Notification -->
+    <div id="toast" class="fixed top-5 left-1/2 transform -translate-x-1/2 bg-slate-800 text-white px-6 py-3 rounded-full shadow-2xl opacity-0 transition-opacity duration-300 z-50 pointer-events-none flex items-center gap-2">
+        <i class="fa-solid fa-check-circle text-green-400"></i>
+        <span id="toast-message">คัดลอกลิ้งก์แล้ว!</span>
+    </div>
+
+    <header class="relative w-full h-[350px] md:h-[450px] overflow-hidden rounded-b-[2.5rem] shadow-xl">
+        <div class="absolute inset-0 bg-gradient-to-r from-slate-900 via-slate-800 to-slate-900 opacity-90 z-10"></div>
+        <!-- Decorative background elements -->
+        <div class="absolute inset-0 z-0 opacity-30" style="background-image: url('https://placehold.co/1200x600/0f172a/ffffff?text=+'); background-size: cover; background-position: center;"></div>
+        
+        <div class="relative z-20 h-full flex flex-col justify-center items-center text-center px-6 pt-10">
+            <span class="inline-block py-1 px-3 rounded-full bg-brand-500/20 text-brand-100 text-sm font-medium mb-4 backdrop-blur-sm border border-brand-500/30">
+                <i class="fa-solid fa-plane-departure mr-2"></i> 28 พ.ค. - 2 มิ.ย. 2569
+            </span>
+            <h1 class="text-4xl md:text-5xl lg:text-6xl font-bold text-white mb-4 tracking-tight">
+                Tokyo & Kamakura <span class="text-brand-400">Trip</span>
+            </h1>
+            <p class="text-slate-300 text-lg md:text-xl max-w-2xl font-light">
+                6 วัน 5 คืน • อารยธรรม เมืองล้ำ และแสงเย็น
+            </p>
+            
+            <div class="mt-8 flex flex-wrap justify-center gap-3">
+                <a href="https://drive.google.com/drive/folders/15AdL1Zu8iuTG8tk1X1EcBoPAxTgWEfGD?usp=drive_link" target="_blank" class="bg-brand-500 hover:bg-brand-600 transition text-white py-2 px-6 rounded-full text-sm font-medium flex items-center gap-2 shadow-lg shadow-brand-500/30">
+                    <i class="fa-brands fa-google-drive text-lg"></i> เอกสารสำหรับ Trip
+                </a>
+                <button onclick="copyUrl()" class="bg-white/10 hover:bg-white/20 transition backdrop-blur-md border border-white/20 text-white py-2 px-6 rounded-full text-sm font-medium flex items-center gap-2">
+                    <i class="fa-solid fa-link"></i> แชร์แผนการเดินทาง
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-4xl mx-auto px-4 sm:px-6 py-10 -mt-10 relative z-30">
+        
+        <section class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-10">
+            <!-- Accommodation Card -->
+            <div class="bg-white rounded-3xl p-6 shadow-sm border border-slate-100 flex items-start gap-4">
+                <div class="w-12 h-12 rounded-full bg-blue-50 text-blue-500 flex items-center justify-center shrink-0 text-xl">
+                    <i class="fa-solid fa-hotel"></i>
+                </div>
+                <div>
+                    <h3 class="text-slate-500 text-sm font-medium mb-1">ที่พักหลัก (5 คืน)</h3>
+                    <p class="text-slate-800 font-semibold text-lg leading-tight"><a href="https://www.google.com/maps/search/?api=1&query=Hotel+Crown+Hills+Ueno+Premier" target="_blank" class="hover:text-brand-500 hover:underline inline-flex items-center gap-1">Hotel Crown Hills Ueno Premier <i class="fa-solid fa-map-location-dot text-xs text-brand-500"></i></a></p>
+                    <p class="text-slate-500 text-sm mt-1"><i class="fa-solid fa-location-dot mr-1"></i> ย่าน Ueno</p>
+                </div>
+            </div>
+
+            <!-- Transport Card -->
+            <div class="bg-white rounded-3xl p-6 shadow-sm border border-slate-100 flex items-start gap-4">
+                <div class="w-12 h-12 rounded-full bg-emerald-50 text-emerald-500 flex items-center justify-center shrink-0 text-xl">
+                    <i class="fa-solid fa-train"></i>
+                </div>
+                <div>
+                    <h3 class="text-slate-500 text-sm font-medium mb-1">การคมนาคมหลัก</h3>
+                    <div class="flex flex-wrap gap-2 mt-2">
+                        <span class="text-xs font-medium bg-slate-100 text-slate-700 px-2 py-1 rounded-md">Keisei Skyliner</span>
+                        <span class="text-xs font-medium bg-emerald-100 text-emerald-700 px-2 py-1 rounded-md">Subway Pass 72h 🟢</span>
+                        <span class="text-xs font-medium bg-yellow-100 text-yellow-700 px-2 py-1 rounded-md">Welcome Suica 🟡</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="mb-12">
+            <div class="flex items-center gap-3 mb-6 px-2">
+                <i class="fa-solid fa-chart-pie text-2xl text-brand-500"></i>
+                <h2 class="text-2xl font-bold text-slate-800">ตารางสรุปสถานะการจอง</h2>
+            </div>
+            
+            <div class="bg-white rounded-3xl shadow-sm border border-slate-100 overflow-hidden">
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse">
+                        <thead>
+                            <tr class="bg-slate-50 border-b border-slate-100 text-slate-500 text-sm">
+                                <th class="py-4 px-6 font-medium">รายการ</th>
+                                <th class="py-4 px-6 font-medium whitespace-nowrap">วันที่เดินทาง</th>
+                                <th class="py-4 px-6 font-medium">เวลา</th>
+                                <th class="py-4 px-6 font-medium">สถานะ</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-100 text-sm md:text-base">
+                            <tr class="hover:bg-slate-50/50 transition">
+                                <td class="py-4 px-6 font-medium text-slate-800"><a href="https://www.google.com/maps/search/?api=1&query=Waunn+Asakusa" target="_blank" class="hover:text-brand-500 hover:underline inline-flex items-center gap-1">Waunn (Asakusa) <i class="fa-solid fa-map-location-dot text-xs text-brand-500"></i></a></td>
+                                <td class="py-4 px-6 text-slate-600">ศุกร์ 29 พ.ค.</td>
+                                <td class="py-4 px-6 text-slate-600">12:30</td>
+                                <td class="py-4 px-6"><span class="inline-flex items-center gap-1 text-emerald-600 font-medium bg-emerald-50 px-2 py-1 rounded-md text-xs"><i class="fa-solid fa-check"></i> ยืนยันแล้ว</span></td>
+                            </tr>
+                            <tr class="hover:bg-slate-50/50 transition">
+                                <td class="py-4 px-6 font-medium text-slate-800"><a href="https://www.google.com/maps/search/?api=1&query=Tokyo+DisneySea" target="_blank" class="hover:text-brand-500 hover:underline inline-flex items-center gap-1">Tokyo DisneySea <i class="fa-solid fa-map-location-dot text-xs text-brand-500"></i></a></td>
+                                <td class="py-4 px-6 text-slate-600">เสาร์ 30 พ.ค.</td>
+                                <td class="py-4 px-6 text-slate-600">เต็มวัน</td>
+                                <td class="py-4 px-6"><span class="inline-flex items-center gap-1 text-emerald-600 font-medium bg-emerald-50 px-2 py-1 rounded-md text-xs"><i class="fa-solid fa-ticket"></i> ซื้อตั๋วแล้ว</span></td>
+                            </tr>
+                            <tr class="hover:bg-slate-50/50 transition">
+                                <td class="py-4 px-6 font-medium text-slate-800"><a href="https://www.google.com/maps/search/?api=1&query=Izumo+Shinjuku" target="_blank" class="hover:text-brand-500 hover:underline inline-flex items-center gap-1">Izumo Shinjuku <i class="fa-solid fa-map-location-dot text-xs text-brand-500"></i></a></td>
+                                <td class="py-4 px-6 text-slate-600">อาทิตย์ 31 พ.ค.</td>
+                                <td class="py-4 px-6 text-slate-600">17:30</td>
+                                <td class="py-4 px-6"><span class="inline-flex items-center gap-1 text-emerald-600 font-medium bg-emerald-50 px-2 py-1 rounded-md text-xs"><i class="fa-solid fa-check"></i> ยืนยันแล้ว</span></td>
+                            </tr>
+                            <tr class="hover:bg-slate-50/50 transition">
+                                <td class="py-4 px-6 font-medium text-slate-800"><a href="https://www.google.com/maps/search/?api=1&query=Rokusan+Angel+Roppongi" target="_blank" class="hover:text-brand-500 hover:underline inline-flex items-center gap-1">Rokusan Angel (Roppongi) <i class="fa-solid fa-map-location-dot text-xs text-brand-500"></i></a></td>
+                                <td class="py-4 px-6 text-slate-600">อาทิตย์ 31 พ.ค.</td>
+                                <td class="py-4 px-6 text-slate-600">20:00</td>
+                                <td class="py-4 px-6"><span class="inline-flex items-center gap-1 text-emerald-600 font-medium bg-emerald-50 px-2 py-1 rounded-md text-xs"><i class="fa-solid fa-check"></i> ยืนยันแล้ว</span></td>
+                            </tr>
+                            <tr class="hover:bg-slate-50/50 transition">
+                                <td class="py-4 px-6 font-medium text-slate-800"><a href="https://www.google.com/maps/search/?api=1&query=Yoridokoro+Kamakura" target="_blank" class="hover:text-brand-500 hover:underline inline-flex items-center gap-1">Yoridokoro (Kamakura) <i class="fa-solid fa-map-location-dot text-xs text-brand-500"></i></a></td>
+                                <td class="py-4 px-6 text-slate-600">จันทร์ 1 มิ.ย.</td>
+                                <td class="py-4 px-6 text-slate-600">14:30</td>
+                                <td class="py-4 px-6"><span class="inline-flex items-center gap-1 text-emerald-600 font-medium bg-emerald-50 px-2 py-1 rounded-md text-xs"><i class="fa-solid fa-check"></i> ยืนยันแล้ว</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <div class="flex items-center gap-3 mb-8 px-2 mt-16">
+            <i class="fa-regular fa-calendar-days text-2xl text-brand-500"></i>
+            <h2 class="text-2xl md:text-3xl font-bold text-slate-800">รายละเอียดแผนการเดินทาง</h2>
+        </div>
+
+        <div class="space-y-6">
+            
+            <!-- Day 1 -->
+            <div class="bg-white rounded-3xl shadow-sm border border-slate-100 overflow-hidden group">
+                <div class="bg-slate-50 p-6 border-b border-slate-100 cursor-pointer flex justify-between items-center" onclick="toggleAccordion('day1')">
+                    <div class="flex items-center gap-4">
+                        <div class="w-12 h-12 rounded-2xl bg-brand-500 text-white flex flex-col items-center justify-center font-bold leading-none shrink-0 shadow-md">
+                            <span class="text-sm font-normal">พฤ.</span>
+                            <span class="text-lg">28</span>
+                        </div>
+                        <div>
+                            <h3 class="font-bold text-lg text-slate-800">ออกเดินทางสู่โตเกียว</h3>
+                            <p class="text-slate-500 text-sm">พฤษภาคม 2569</p>
+                        </div>
+                    </div>
+                    <i class="fa-solid fa-chevron-down text-slate-400 transition-transform duration-300" id="icon-day1"></i>
+                </div>
+                <div id="day1" class="p-6 timeline-line relative block"> <!-- Open by default to show structure -->
+                    
+                    <div class="relative z-10 flex gap-4 md:gap-6 mb-6">
+                        <div class="w-12 shrink-0 text-right pt-1">
+                            <span class="font-semibold text-slate-800">23:10</span>
+                        </div>
+                        <div class="w-4 h-4 rounded-full bg-brand-500 border-4 border-white shadow-sm mt-1.5 shrink-0 z-10 relative -left-[1.3rem] md:-left-[1.6rem]"></div>
+                        <div class="pb-2">
+                            <h4 class="font-bold text-lg text-slate-800 mb-2 flex items-center gap-2">
+                                <i class="fa-solid fa-plane-departure text-slate-400"></i> บินออกจาก<a href="https://www.google.com/maps/search/?api=1&query=Suvarnabhumi+Airport" target="_blank" class="hover:text-brand-500 hover:underline inline-flex items-center gap-1">สนามบินสุวรรณภูมิ (BKK) <i class="fa-solid fa-map-location-dot text-xs text-brand-500"></i></a>
+                            </h4>
+                            <p class="text-slate-600 leading-relaxed bg-slate-50 p-3 rounded-xl border border-slate-100 text-sm">
+                                มุ่งหน้าสู่โตเกียว ด้วยสายการบิน <strong>ZIPAIR</strong> เที่ยวบิน <strong>ZG052</strong>
+                            </p>
+                        </div>
+                    </div>
+                    
+                </div>
+            </div>
+
+            <!-- Day 2 -->
+            <div class="bg-white rounded-3xl shadow-sm border border-slate-100 overflow-hidden">
+                <div class="bg-slate-50 p-6 border-b border-slate-100 cursor-pointer flex justify-between items-center" onclick="toggleAccordion('day2')">
+                    <div class="flex items-center gap-4">
+                        <div class="w-12 h-12 rounded-2xl bg-brand-500 text-white flex flex-col items-center justify-center font-bold leading-none shrink-0 shadow-md">
+                            <span class="text-sm font-normal">ศ.</span>
+                            <span class="text-lg">29</span>
+                        </div>
+                        <div>
+                            <h3 class="font-bold text-lg text-slate-800 line-clamp-1">อารยธรรมอาซากุสะ ช้อปปิ้งฮาราจูกุ & ชิบูย่า</h3>
+                            <p class="text-slate-500 text-sm">พฤษภาคม 2569</p>
+                        </div>
+                    </div>
+                    <i class="fa-solid fa-chevron-down text-slate-400 transition-transform duration-300" id="icon-day2"></i>
+                </div>
+                <div id="day2" class="p-6 timeline-line relative hidden">
+                    
+                    <div class="relative z-10 flex gap-4 md:gap-6 mb-6">
+                        <div class="w-12 shrink-0 text-right pt-1"><span class="font-semibold text-slate-800">08:00</span></div>
+                        <div class="w-4 h-4 rounded-full bg-slate-300 border-4 border-white shadow-sm mt-1.5 shrink-0 z-10 relative -left-[1.3rem] md:-left-[1.6rem]"></div>
+                        <div class="pb-2 w-full">
+                            <h4 class="font-bold text-lg text-slate-800 mb-1">ถึง<a href="https://www.google.com/maps/search/?api=1&query=Narita+Airport+Terminal+1" target="_blank" class="hover:text-brand-500 hover:underline inline-flex items-center gap-1">สนามบินนาริตะ (NRT Terminal 1) <i class="fa-solid fa-map-location-dot text-xs text-brand-500"></i></a></h4>
+                            <div class="text-slate-600 text-sm space-y-2 mt-2">
+                                <p><span class="font-semibold bg-slate-100 px-2 py-0.5 rounded text-slate-700 text-xs">การเดินทาง</span> นั่ง Keisei Skyliner ตรงสู่<a href="https://www.google.com/maps/search/?api=1&query=Keisei+Ueno+Station" target="_blank" class="hover:text-brand-500 hover:underline inline-flex items-center gap-1">สถานี Keisei Ueno <i class="fa-solid fa-map-location-dot text-xs text-brand-500"></i></a> (41 นาที) นำกระเป๋าไปฝากที่โรงแรม</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="relative z-10 flex gap-4 md:gap-6 mb-6">
+                        <div class="w-12 shrink-0 text-right pt-1"><span class="font-semibold text-slate-800">11:45</span></div>
+                        <div class="w-4 h-4 rounded-full bg-slate-300 border-4 border-white shadow-sm mt-1.5 shrink-0 z-10 relative -left-[1.3rem] md:-left-[1.6rem]"></div>
+                        <div class="pb-2 w-full">
+                            <h4 class="font-bold text-lg text-slate-800 mb-1">มุ่งหน้าสู่อาซากุสะ</h4>
+                            <div class="text-slate-600 text-sm mt-2">
+                                <p><span class="font-semibold bg-slate-100 px-2 py-0.5 rounded text-slate-700 text-xs">การเดินทาง</span> รถไฟใต้ดินสาย Tokyo Metro Ginza Line (Ueno G16 ➔ Asakusa G19) <span class="bg-emerald-100 text-emerald-700 px-1.5 py-0.5 rounded text-xs ml-1 font-medium">Subway Pass 🟢</span></p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="relative z-10 flex gap-4 md:gap-6 mb-6">
+                        <div class="w-12 shrink-0 text-right pt-1"><span class="font-semibold text-slate-800">12:30</span></div>
+                        <div class="w-4 h-4 rounded-full bg-brand-500 border-4 border-white shadow-sm mt-1.5 shrink-0 z-10 relative -left-[1.3rem] md:-left-[1.6rem]"></div>
+                        <div class="pb-2 w-full">
+                            <h4 class="font-bold text-lg text-brand-600 mb-1"><i class="fa-solid fa-utensils mr-1"></i> มื้อเที่ยงคอร์สพรีเมียม</h4>
+                            <p class="text-slate-600 text-sm mt-1">ทานอาหารที่ร้าน <a href="https://www.google.com/maps/search/?api=1&query=Waunn+Asakusa" target="_blank" class="hover:text-brand-500 hover:underline inline-flex items-center gap-1"><strong>Waunn</strong> <i class="fa-solid fa-map-location-dot text-xs text-brand-500"></i></a> จากนั้นเดินถ่ายรูป<a href="https://www.google.com/maps/search/?api=1&query=Senso-ji" target="_blank" class="hover:text-brand-500 hover:underline inline-flex items-center gap-1">วัด Senso-ji <i class="fa-solid fa-map-location-dot text-xs text-brand-500"></i></a> และดอกไฮเดรนเยียริม<a href="https://www.google.com/maps/search/?api=1&query=Sumida+River+Park" target="_blank" class="hover:text-brand-500 hover:underline inline-flex items-center gap-1">แม่น้ำ Sumida <i class="fa-solid fa-map-location-dot text-xs text-brand-500"></i></a></p>
+                            
+                            <div class="mt-3 bg-orange-50 border border-orange-100 rounded-xl p-3 text-sm text-slate-700 flex gap-2">
+                                <i class="fa-solid fa-flag text-orange-500 mt-0.5"></i>
+                                <div>
+                                    <strong class="text-orange-700 block mb-1">ตัวเลือกเสริมย่าน Asakusa:</strong>
+                                    แวะถ่ายรูปฟองนม 3 มิติที่ HATCOFFEE หรือเดินทานขนมดังโงะโบราณที่ Asakusa Amairo
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="relative z-10 flex gap-4 md:gap-6 mb-6">
+                        <div class="w-12 shrink-0 text-right pt-1"><span class="font-semibold text-slate-800">15:30</span></div>
+                        <div class="w-4 h-4 rounded-full bg-slate-300 border-4 border-white shadow-sm mt-1.5 shrink-0 z-10 relative -left-[1.3rem] md:-left-[1.6rem]"></div>
+                        <div class="pb-2 w-full">
+                            <h4 class="font-bold text-lg text-slate-800 mb-1">เสพป่ากลางกรุงที่ศาลเจ้าเมจิ</h4>
+                            <div class="text-slate-600 text-sm mt-2 space-y-1">
+                                <p><span class="font-semibold bg-slate-100 px-2 py-0.5 rounded text-slate-700 text-xs">การเดินทาง</span> นั่งสาย Ginza Line (Asakusa G19 ➔ Omotesando G02) <span class="bg-emerald-100 text-emerald-700 px-1.5 py-0.5 rounded text-xs ml-1 font-medium">Subway Pass 🟢</span></p>
+                                <p>เดินเข้าสู่ <a href="https://www.google.com/maps/search/?api=1&query=Meiji+Shrine" target="_blank" class="hover:text-brand-500 hover:underline inline-flex items-center gap-1">ศาลเจ้าเมจิ (Meiji Shrine) <i class="fa-solid fa-map-location-dot text-xs text-brand-500"></i></a> ชมเสาโทริอิไม้ขนาดยักษ์</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="relative z-10 flex gap-4 md:gap-6 mb-6">
+                        <div class="w-12 shrink-0 text-right pt-1"><span class="font-semibold text-slate-800">16:45</span></div>
+                        <div class="w-4 h-4 rounded-full bg-slate-300 border-4 border-white shadow-sm mt-1.5 shrink-0 z-10 relative -left-[1.3rem] md:-left-[1.6rem]"></div>
+                        <div class="pb-2 w-full">
+                            <h4 class="font-bold text-lg text-slate-800 mb-1">คลื่นสตรีทแฟชั่น Harajuku & Omotesando</h4>
+                            <p class="text-slate-600 text-sm mt-1"><strong>กิจกรรม:</strong> เดินล่าสนีกเกอร์และรองเท้าวิ่ง On Running แถว <a href="https://www.google.com/maps/search/?api=1&query=Omotesando+Hills" target="_blank" class="hover:text-brand-500 hover:underline inline-flex items-center gap-1">Omotesando Hills <i class="fa-solid fa-map-location-dot text-xs text-brand-500"></i></a> / <a href="https://www.google.com/maps/search/?api=1&query=Takeshita+Street" target="_blank" class="hover:text-brand-500 hover:underline inline-flex items-center gap-1">ถนน Takeshita <i class="fa-solid fa-map-location-dot text-xs text-brand-500"></i></a></p>
+                        </div>
+                    </div>
+
+                    <div class="relative z-10 flex gap-4 md:gap-6 mb-6">
+                        <div class="w-12 shrink-0 text-right pt-1"><span class="font-semibold text-slate-800">18:30</span></div>
+                        <div class="w-4 h-4 rounded-full bg-slate-300 border-4 border-white shadow-sm mt-1.5 shrink-0 z-10 relative -left-[1.3rem] md:-left-[1.6rem]"></div>
+                        <div class="pb-2 w-full">
+                            <h4 class="font-bold text-lg text-slate-800 mb-1">สแนปภาพแลนด์มาร์กห้าแยกชิบูย่า</h4>
+                            <div class="text-slate-600 text-sm mt-2 space-y-1">
+                                <p><span class="font-semibold bg-slate-100 px-2 py-0.5 rounded text-slate-700 text-xs">การเดินทาง</span> นั่งสาย Fukutoshin Line (Meiji-jingumae F15 ➔ Shibuya F16) <span class="bg-emerald-100 text-emerald-700 px-1.5 py-0.5 rounded text-xs ml-1 font-medium">Subway Pass 🟢</span></p>
+                                <p><strong>กิจกรรม:</strong> ถ่ายภาพสตรีทที่<a href="https://www.google.com/maps/search/?api=1&query=Shibuya+Crossing" target="_blank" class="hover:text-brand-500 hover:underline inline-flex items-center gap-1">ห้าแยกชิบูย่า (Shibuya Crossing) <i class="fa-solid fa-map-location-dot text-xs text-brand-500"></i></a> ช่วงเปิดไฟนีออน แล้วเดินขึ้นไปนั่งพักขารับลมฟรีที่<a href="https://www.google.com/maps/search/?api=1&query=Miyashita+Park" target="_blank" class="hover:text-brand-500 hover:underline inline-flex items-center gap-1">ดาดฟ้า Miyashita Park <i class="fa-solid fa-map-location-dot text-xs text-brand-500"></i></a></p>
+                            </div>
+                            <div class="mt-3 bg-orange-50 border border-orange-100 rounded-xl p-3 text-sm text-slate-700 flex gap-2">
+                                <i class="fa-solid fa-flag text-orange-500 mt-0.5"></i>
+                                <div>
+                                    <strong class="text-orange-700 block mb-1">ตัวเลือกเสริมย่าน Shibuya:</strong>
+                                    แวะช้อปสินค้าลิขสิทธิ์ที่ One Piece Straw Hat Store (ตึก Parco ชั้น 6) / เลือกทานมื้อค่ำบุฟเฟ่ต์วากิวที่ร้าน Nikuya no daidokora
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="relative z-10 flex gap-4 md:gap-6">
+                        <div class="w-12 shrink-0 text-right pt-1"><span class="font-semibold text-slate-800">20:30</span></div>
+                        <div class="w-4 h-4 rounded-full bg-slate-300 border-4 border-white shadow-sm mt-1.5 shrink-0 z-10 relative -left-[1.3rem] md:-left-[1.6rem]"></div>
+                        <div class="pb-2 w-full">
+                            <h4 class="font-bold text-lg text-slate-800 mb-1">กลับที่พัก</h4>
+                            <p class="text-slate-600 text-sm mt-1">นั่งสาย Ginza Line (Shibuya G01 ➔ Ueno G16) <span class="bg-emerald-100 text-emerald-700 px-1.5 py-0.5 rounded text-xs ml-1 font-medium">Subway Pass 🟢</span></p>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- Day 3 -->
+            <div class="bg-white rounded-3xl shadow-sm border border-slate-100 overflow-hidden">
+                <div class="bg-blue-50/50 p-6 border-b border-slate-100 cursor-pointer flex justify-between items-center" onclick="toggleAccordion('day3')">
+                    <div class="flex items-center gap-4">
+                        <div class="w-12 h-12 rounded-2xl bg-blue-500 text-white flex flex-col items-center justify-center font-bold leading-none shrink-0 shadow-md">
+                            <span class="text-sm font-normal">ส.</span>
+                            <span class="text-lg">30</span>
+                        </div>
+                        <div>
+                            <h3 class="font-bold text-lg text-blue-900 line-clamp-1">🏰 Tokyo DisneySea "Sparkling Jubilee"</h3>
+                            <p class="text-blue-600/70 text-sm">ครบรอบ 25 ปี</p>
+                        </div>
+                    </div>
+                    <i class="fa-solid fa-chevron-down text-blue-400 transition-transform duration-300" id="icon-day3"></i>
+                </div>
+                <div id="day3" class="p-6 timeline-line relative hidden">
+                    
+                    <div class="relative z-10 flex gap-4 md:gap-6 mb-6">
+                        <div class="w-12 shrink-0 text-right pt-1"><span class="font-semibold text-slate-800">07:00</span></div>
+                        <div class="w-4 h-4 rounded-full bg-slate-300 border-4 border-white shadow-sm mt-1.5 shrink-0 z-10 relative -left-[1.3rem] md:-left-[1.6rem]"></div>
+                        <div class="pb-2 w-full">
+                            <h4 class="font-bold text-lg text-slate-800 mb-1">เดินทางไปพาร์ค (เน้นไปถึงก่อนประตูเปิด)</h4>
+                            <p class="text-slate-600 text-sm mt-1 leading-relaxed">
+                                นั่งสาย JR Yamanote (Ueno ➔ Tokyo) ➔ ต่อสาย JR Keiyo (Tokyo ➔ Maihama) ➔ ต่อโมโนเรล Disney Resort Line ลงสถานี DisneySea 
+                                <span class="bg-yellow-100 text-yellow-700 px-1.5 py-0.5 rounded text-xs ml-1 font-medium whitespace-nowrap">Welcome Suica 🟡 ~630¥</span>
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Pass Strategy Card -->
+                    <div class="relative z-10 flex gap-4 md:gap-6 mb-8">
+                        <div class="w-12 shrink-0 text-right pt-1"><span class="font-semibold text-red-500">08:15</span></div>
+                        <div class="w-4 h-4 rounded-full bg-red-500 border-4 border-white shadow-sm mt-1.5 shrink-0 z-10 relative -left-[1.3rem] md:-left-[1.6rem]"></div>
+                        <div class="pb-2 w-full">
+                            <h4 class="font-bold text-lg text-red-600 mb-2 flex items-center gap-2"><i class="fa-solid fa-bolt"></i> ลำดับการกดจอง Pass ทันทีเมื่อแตะเข้าประตู</h4>
+                            <div class="bg-red-50/50 border border-red-100 rounded-2xl p-4 md:p-5 text-sm space-y-3 shadow-inner">
+                                <div class="flex gap-3 items-start">
+                                    <div class="bg-white rounded-lg p-1.5 shadow-sm shrink-0 mt-0.5"><i class="fa-solid fa-mobile-screen text-red-400"></i></div>
+                                    <div><strong class="text-slate-800">เครื่องคุณ:</strong> กดจอง Peter Pan’s Never Land Adventure (เลือกรอบบ่าย 14:00 น. เป็นต้นไป)</div>
+                                </div>
+                                <div class="flex gap-3 items-start">
+                                    <div class="bg-white rounded-lg p-1.5 shadow-sm shrink-0 mt-0.5"><i class="fa-solid fa-mobile-screen text-red-400"></i></div>
+                                    <div><strong class="text-slate-800">เครื่องคุณปิยวรรณ:</strong> ซื้อ DPA สำหรับ Rapunzel’s Lantern Festival (เลือกรอบบ่าย 15:00 น. เป็นต้นไป)</div>
+                                </div>
+                                <div class="flex gap-3 items-start">
+                                    <div class="bg-white rounded-lg p-1.5 shadow-sm shrink-0 mt-0.5"><i class="fa-solid fa-ticket text-red-400"></i></div>
+                                    <div><strong class="text-slate-800">เครื่องใดเครื่องหนึ่ง:</strong> ซื้อ DPA โชว์ Believe! และกด Priority Pass (ฟรี) ใบที่ 1 สำหรับ 20,000 Leagues Under the Sea</div>
+                                </div>
+                                <hr class="border-red-100 my-2">
+                                <ul class="list-disc list-inside text-red-700 space-y-1 ml-1 font-medium">
+                                    <li>09:15 น. (หมดคูลดาวน์ DPA): ซื้อ DPA สำหรับ Toy Story Mania! (ล็อกรอบ 18:45-19:30)</li>
+                                    <li>10:30 น. (หมดคูลดาวน์ PP): กด Priority Pass ใบที่ 2 สำหรับ Nemo & Friends SeaRider</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Disney Itinerary Table style -->
+                    <div class="relative z-10 flex gap-4 md:gap-6">
+                        <div class="w-12 shrink-0 text-right pt-1 text-slate-400"><i class="fa-solid fa-route"></i></div>
+                        <div class="w-4 h-4 rounded-full bg-blue-400 border-4 border-white shadow-sm mt-1.5 shrink-0 z-10 relative -left-[1.3rem] md:-left-[1.6rem]"></div>
+                        <div class="pb-2 w-full">
+                            <h4 class="font-bold text-lg text-slate-800 mb-3">ลำดับการเล่นแบบทวนเข็มนาฬิกา (Counter-Clockwise)</h4>
+                            
+                            <div class="bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-sm">
+                                <ul class="divide-y divide-slate-100 text-sm">
+                                    <li class="flex p-3 hover:bg-slate-50 transition">
+                                        <div class="w-24 shrink-0 font-medium text-slate-500">08:45-10:00</div>
+                                        <div class="text-slate-800"><strong>Journey to the Center of the Earth</strong> (คิวปกติช่วงเช้าสั้นที่สุด)</div>
+                                    </li>
+                                    <li class="flex p-3 bg-blue-50/30 hover:bg-blue-50 transition">
+                                        <div class="w-24 shrink-0 font-medium text-blue-600">10:00-10:30</div>
+                                        <div class="text-slate-800"><strong>20,000 Leagues Under the Sea</strong> <span class="text-xs bg-blue-100 text-blue-700 px-1.5 py-0.5 rounded ml-1">Priority Pass #1</span></div>
+                                    </li>
+                                    <li class="flex p-3 hover:bg-slate-50 transition">
+                                        <div class="w-24 shrink-0 font-medium text-slate-500">10:30-12:00</div>
+                                        <div class="text-slate-800"><strong>Tower of Terror</strong> (คิวปกติ ย้อนเข้าโซนอเมริกา สัมผัสตึกร้างสุดเสียว)</div>
+                                    </li>
+                                    <li class="flex p-3 bg-blue-50/30 hover:bg-blue-50 transition">
+                                        <div class="w-24 shrink-0 font-medium text-blue-600">12:00-13:00</div>
+                                        <div class="text-slate-800"><strong>Nemo & Friends SeaRider</strong> <span class="text-xs bg-blue-100 text-blue-700 px-1.5 py-0.5 rounded ml-1">Priority Pass #2</span></div>
+                                    </li>
+                                    <li class="flex p-3 hover:bg-slate-50 transition text-amber-700 bg-amber-50/30">
+                                        <div class="w-24 shrink-0 font-medium">13:00-13:45</div>
+                                        <div><strong>Sparkling Jubilee Celebration</strong> (ชมพาเหรดขบวนเรือฉลอง 25 ปีรอบอ่าว)</div>
+                                    </li>
+                                    <li class="flex p-3 hover:bg-slate-50 transition">
+                                        <div class="w-24 shrink-0 font-medium text-slate-500">13:45-14:15</div>
+                                        <div class="text-slate-800">เดินเท้าเข้าโซนลึกสุด Fantasy Springs (แนะนำใช้ Mobile Order สั่งอาหาร)</div>
+                                    </li>
+                                    <li class="flex p-3 bg-purple-50/30 hover:bg-purple-50 transition">
+                                        <div class="w-24 shrink-0 font-medium text-purple-600">14:15-16:00</div>
+                                        <div class="text-slate-800"><strong>Peter Pan’s Never Land Adventure</strong> (ถ่ายรูปเรือแสงบ่ายนุ่มๆ)</div>
+                                    </li>
+                                    <li class="flex p-3 bg-pink-50/30 hover:bg-pink-50 transition">
+                                        <div class="w-24 shrink-0 font-medium text-pink-600">16:00-17:00</div>
+                                        <div class="text-slate-800"><strong>Rapunzel’s Lantern Festival</strong> <span class="text-xs bg-pink-100 text-pink-700 px-1.5 py-0.5 rounded ml-1">DPA</span></div>
+                                    </li>
+                                    <li class="flex p-3 hover:bg-slate-50 transition">
+                                        <div class="w-24 shrink-0 font-medium text-slate-500">17:00-18:00</div>
+                                        <div class="text-slate-800">เดินถ่ายรูปสถาปัตยกรรมภายนอก Mermaid Lagoon และ Arabian Coast</div>
+                                    </li>
+                                    <li class="flex p-3 hover:bg-slate-50 transition">
+                                        <div class="w-24 shrink-0 font-medium text-orange-500">18:00-18:45</div>
+                                        <div class="text-slate-800"><strong>Venetian Gondolas</strong> (คิวปกติ ดักถ่ายรูปช่วงแสงสีทอง Golden Hour)</div>
+                                    </li>
+                                    <li class="flex p-3 bg-red-50/30 hover:bg-red-50 transition">
+                                        <div class="w-24 shrink-0 font-medium text-red-600">18:45-19:30</div>
+                                        <div class="text-slate-800"><strong>Toy Story Mania!</strong> <span class="text-xs bg-red-100 text-red-700 px-1.5 py-0.5 rounded ml-1">DPA</span></div>
+                                    </li>
+                                    <li class="flex p-3 hover:bg-slate-50 transition text-indigo-700 bg-indigo-50/30">
+                                        <div class="w-24 shrink-0 font-medium">19:30-20:30</div>
+                                        <div><strong>โชว์ Believe! Sea of Dreams</strong> (จุด DPA) และชมพลุฉลองครบรอบ 25 ปี</div>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- Day 4 -->
+            <div class="bg-white rounded-3xl shadow-sm border border-slate-100 overflow-hidden">
+                <div class="bg-slate-50 p-6 border-b border-slate-100 cursor-pointer flex justify-between items-center" onclick="toggleAccordion('day4')">
+                    <div class="flex items-center gap-4">
+                        <div class="w-12 h-12 rounded-2xl bg-brand-500 text-white flex flex-col items-center justify-center font-bold leading-none shrink-0 shadow-md">
+                            <span class="text-sm font-normal">อา.</span>
+                            <span class="text-lg">31</span>
+                        </div>
+                        <div>
+                            <h3 class="font-bold text-lg text-slate-800 line-clamp-1">🤖 <a href="https://www.google.com/maps/search/?api=1&query=Tokyo+Tower" target="_blank" class="hover:text-brand-500 hover:underline inline-flex items-center gap-1">Tokyo Tower <i class="fa-solid fa-map-location-dot text-xs text-brand-500"></i></a>, Ginza, Akihabara, Shinjuku</h3>
+                            <p class="text-slate-500 text-sm">พฤษภาคม 2569</p>
+                        </div>
+                    </div>
+                    <i class="fa-solid fa-chevron-down text-slate-400 transition-transform duration-300" id="icon-day4"></i>
+                </div>
+                <div id="day4" class="p-6 timeline-line relative hidden">
+                    
+                    <div class="relative z-10 flex gap-4 md:gap-6 mb-6">
+                        <div class="w-12 shrink-0 text-right pt-1"><span class="font-semibold text-slate-800">08:30</span></div>
+                        <div class="w-4 h-4 rounded-full bg-slate-300 border-4 border-white shadow-sm mt-1.5 shrink-0 z-10 relative -left-[1.3rem] md:-left-[1.6rem]"></div>
+                        <div class="pb-2 w-full">
+                            <h4 class="font-bold text-lg text-slate-800 mb-1"><a href="https://www.google.com/maps/search/?api=1&query=Tokyo+Tower" target="_blank" class="hover:text-brand-500 hover:underline inline-flex items-center gap-1">Tokyo Tower <i class="fa-solid fa-map-location-dot text-xs text-brand-500"></i></a></h4>
+                            <p class="text-slate-600 text-sm mb-2"><span class="font-semibold bg-slate-100 px-2 py-0.5 rounded text-slate-700 text-xs">การเดินทาง</span> นั่งสาย Tokyo Metro Hibiya Line (Ueno H18 ➔ Kamiyacho H05) <span class="bg-emerald-100 text-emerald-700 px-1.5 py-0.5 rounded text-xs ml-1 font-medium">Subway Pass 🟢</span> นั่งยาว 20 นาที ออกทางออก 4B</p>
+                            <p class="text-slate-600 text-sm"><strong>09:00 - 10:30 น.</strong> ถ่ายรูปมุมบันไดลับเสยเห็นหอคอย และนั่งพักที่ร้านเบเกอรี่ <a href="https://www.google.com/maps/search/?api=1&query=Le+Pain+Quotidien+Shiba+Koen" target="_blank" class="hover:text-brand-500 hover:underline inline-flex items-center gap-1">Le Pain Quotidien (Shiba Koen) <i class="fa-solid fa-map-location-dot text-xs text-brand-500"></i></a></p>
+                            <div class="mt-3 bg-orange-50 border border-orange-100 rounded-xl p-3 text-sm text-slate-700 flex gap-2">
+                                <i class="fa-solid fa-flag text-orange-500 mt-0.5"></i>
+                                <div><strong class="text-orange-700 block mb-1">ตัวเลือกเสริม:</strong> แวะถ่ายภาพวัด Zojo-ji หรือเดินชมตึกดีไซน์ล้ำที่ Azabudai Hills</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="relative z-10 flex gap-4 md:gap-6 mb-6">
+                        <div class="w-12 shrink-0 text-right pt-1"><span class="font-semibold text-slate-800">10:40</span></div>
+                        <div class="w-4 h-4 rounded-full bg-slate-300 border-4 border-white shadow-sm mt-1.5 shrink-0 z-10 relative -left-[1.3rem] md:-left-[1.6rem]"></div>
+                        <div class="pb-2 w-full">
+                            <h4 class="font-bold text-lg text-slate-800 mb-1">มุ่งหน้าย่าน Ginza</h4>
+                            <p class="text-slate-600 text-sm mb-2"><span class="font-semibold bg-slate-100 px-2 py-0.5 rounded text-slate-700 text-xs">การเดินทาง</span> นั่งสาย Hibiya Line ย้อนกลับมา (Kamiyacho H05 ➔ Ginza H09) <span class="bg-emerald-100 text-emerald-700 px-1.5 py-0.5 rounded text-xs ml-1 font-medium">Subway Pass 🟢</span></p>
+                            <p class="text-slate-600 text-sm"><strong>11:00 - 12:30 น.</strong> เดินสแนปหอนาฬิกา คาเฟ่ฮิปๆ และช้อปปิ้งบิวตี้</p>
+                            <div class="mt-3 bg-orange-50 border border-orange-100 rounded-xl p-3 text-sm text-slate-700 flex gap-2">
+                                <i class="fa-solid fa-flag text-orange-500 mt-0.5"></i>
+                                <div><strong class="text-orange-700 block mb-1">ตัวเลือกเสริมย่าน Ginza:</strong> สแนปรูป Seiko house, ช้อป Uniqlo / Shiseido / ReFa, จิบกาแฟ Bongencoffee / Glitch, ซื้อทาร์ต Quil Fait Bon, มันเผา Ginza Tsuboyaki-imo, Bvlgari Bar</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="relative z-10 flex gap-4 md:gap-6 mb-6">
+                        <div class="w-12 shrink-0 text-right pt-1"><span class="font-semibold text-slate-800">12:30</span></div>
+                        <div class="w-4 h-4 rounded-full bg-brand-500 border-4 border-white shadow-sm mt-1.5 shrink-0 z-10 relative -left-[1.3rem] md:-left-[1.6rem]"></div>
+                        <div class="pb-2 w-full">
+                            <h4 class="font-bold text-lg text-brand-600 mb-1"><i class="fa-solid fa-utensils mr-1"></i> มื้อเที่ยง (เทมปุระ)</h4>
+                            <p class="text-slate-600 text-sm mt-1">เลือกทานระหว่างร้านใต้ดิน <a href="https://www.google.com/maps/search/?api=1&query=Tempura+Abe+Ginza" target="_blank" class="hover:text-brand-500 hover:underline inline-flex items-center gap-1"><strong>Tempura Abe</strong> <i class="fa-solid fa-map-location-dot text-xs text-brand-500"></i></a> หรือร้านดัง <a href="https://www.google.com/maps/search/?api=1&query=Shinjuku+Tsunahachi" target="_blank" class="hover:text-brand-500 hover:underline inline-flex items-center gap-1"><strong>Shinjuku Tsunahachi</strong> <i class="fa-solid fa-map-location-dot text-xs text-brand-500"></i></a> (Matsuya Ginza ชั้น 8)</p>
+                        </div>
+                    </div>
+
+                    <div class="relative z-10 flex gap-4 md:gap-6 mb-6">
+                        <div class="w-12 shrink-0 text-right pt-1"><span class="font-semibold text-slate-800">13:30</span></div>
+                        <div class="w-4 h-4 rounded-full bg-slate-300 border-4 border-white shadow-sm mt-1.5 shrink-0 z-10 relative -left-[1.3rem] md:-left-[1.6rem]"></div>
+                        <div class="pb-2 w-full">
+                            <h4 class="font-bold text-lg text-slate-800 mb-1"><a href="https://www.google.com/maps/search/?api=1&query=Akihabara" target="_blank" class="hover:text-brand-500 hover:underline inline-flex items-center gap-1">Akihabara <i class="fa-solid fa-map-location-dot text-xs text-brand-500"></i></a></h4>
+                            <p class="text-slate-600 text-sm mb-2"><span class="font-semibold bg-slate-100 px-2 py-0.5 rounded text-slate-700 text-xs">การเดินทาง</span> นั่งสาย Hibiya Line (Ginza H09 ➔ Akihabara H16) <span class="bg-emerald-100 text-emerald-700 px-1.5 py-0.5 rounded text-xs ml-1 font-medium">Subway Pass 🟢</span></p>
+                            <p class="text-slate-600 text-sm"><strong>13:45 - 15:15 น.</strong> เจาะลึกอุปกรณ์หุ่นยนต์ที่ร้าน Sengoku Densho และ Gadget ที่ตึก Yodobashi Akiba</p>
+                        </div>
+                    </div>
+
+                    <div class="relative z-10 flex gap-4 md:gap-6 mb-6">
+                        <div class="w-12 shrink-0 text-right pt-1"><span class="font-semibold text-slate-800">15:15</span></div>
+                        <div class="w-4 h-4 rounded-full bg-slate-300 border-4 border-white shadow-sm mt-1.5 shrink-0 z-10 relative -left-[1.3rem] md:-left-[1.6rem]"></div>
+                        <div class="pb-2 w-full">
+                            <h4 class="font-bold text-lg text-slate-800 mb-1">Shinjuku</h4>
+                            <p class="text-slate-600 text-sm mb-2"><span class="font-semibold bg-slate-100 px-2 py-0.5 rounded text-slate-700 text-xs">การเดินทาง</span> JR Chuo-Sobu Line (Akihabara ➔ Shinjuku) <span class="bg-yellow-100 text-yellow-700 px-1.5 py-0.5 rounded text-xs ml-1 font-medium">IC 🟡 180¥</span></p>
+                            <p class="text-slate-600 text-sm"><strong>15:45 - 17:30 น.</strong> ถ่ายรูปจอแมว 3Dยักษ์ เดินสแนปแสงแดดบ่ายรอดตึกสูงด้วย Ricoh GR</p>
+                            <div class="mt-3 bg-orange-50 border border-orange-100 rounded-xl p-3 text-sm text-slate-700 flex gap-2">
+                                <i class="fa-solid fa-flag text-orange-500 mt-0.5"></i>
+                                <div><strong class="text-orange-700 block mb-1">ตัวเลือกเสริมย่าน Shinjuku:</strong> ห้างกีฬา Alpen Tokyo, พาร์เฟต์ Shinjuku Takano, เครป Crepe de giraffe, เสื้อผ้า LAMBERT</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="relative z-10 flex gap-4 md:gap-6 mb-6">
+                        <div class="w-12 shrink-0 text-right pt-1"><span class="font-semibold text-slate-800">17:30</span></div>
+                        <div class="w-4 h-4 rounded-full bg-brand-500 border-4 border-white shadow-sm mt-1.5 shrink-0 z-10 relative -left-[1.3rem] md:-left-[1.6rem]"></div>
+                        <div class="pb-2 w-full">
+                            <h4 class="font-bold text-lg text-brand-600 mb-1"><i class="fa-solid fa-utensils mr-1"></i> มื้อค่ำปลาไหลยักษ์</h4>
+                            <p class="text-slate-600 text-sm mt-1">ทานที่ร้าน <a href="https://www.google.com/maps/search/?api=1&query=Izumo+Shinjuku" target="_blank" class="hover:text-brand-500 hover:underline inline-flex items-center gap-1"><strong>Izumo Shinjuku</strong> <i class="fa-solid fa-map-location-dot text-xs text-brand-500"></i></a> จากนั้นเดินเก็บภาพ<a href="https://www.google.com/maps/search/?api=1&query=Omoide+Yokocho" target="_blank" class="hover:text-brand-500 hover:underline inline-flex items-center gap-1">ตรอกโคมแดง Omoide Yokocho <i class="fa-solid fa-map-location-dot text-xs text-brand-500"></i></a> และ<a href="https://www.google.com/maps/search/?api=1&query=Kabukicho" target="_blank" class="hover:text-brand-500 hover:underline inline-flex items-center gap-1">แสงไฟ Kabukicho <i class="fa-solid fa-map-location-dot text-xs text-brand-500"></i></a></p>
+                        </div>
+                    </div>
+                    
+                    <div class="relative z-10 flex gap-4 md:gap-6">
+                        <div class="w-12 shrink-0 text-right pt-1"><span class="font-semibold text-slate-800">19:15</span></div>
+                        <div class="w-4 h-4 rounded-full bg-slate-300 border-4 border-white shadow-sm mt-1.5 shrink-0 z-10 relative -left-[1.3rem] md:-left-[1.6rem]"></div>
+                        <div class="pb-2 w-full">
+                            <h4 class="font-bold text-lg text-slate-800 mb-1">Roppongi (ชมโชว์)</h4>
+                            <p class="text-slate-600 text-sm mb-2"><span class="font-semibold bg-slate-100 px-2 py-0.5 rounded text-slate-700 text-xs">การเดินทาง</span> Toei Oedo Line (Shinjuku E27 ➔ Roppongi E23) <span class="bg-emerald-100 text-emerald-700 px-1.5 py-0.5 rounded text-xs ml-1 font-medium">Subway Pass 🟢</span></p>
+                            <p class="text-slate-600 text-sm"><strong>20:00 น.</strong> เข้าชมการแสดงสุดอลังการที่ร้าน <a href="https://www.google.com/maps/search/?api=1&query=Rokusan+Angel" target="_blank" class="hover:text-brand-500 hover:underline inline-flex items-center gap-1">Rokusan Angel (Burlesque Tokyo) <i class="fa-solid fa-map-location-dot text-xs text-brand-500"></i></a></p>
+                            <p class="text-slate-600 text-sm mt-2 pt-2 border-t border-slate-100"><strong>23:55 น.</strong> นั่ง Hibiya Line (Roppongi H04 ➔ Ueno H18) กลับโรงแรม</p>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- Day 5 -->
+            <div class="bg-white rounded-3xl shadow-sm border border-slate-100 overflow-hidden">
+                <div class="bg-orange-50/50 p-6 border-b border-slate-100 cursor-pointer flex justify-between items-center" onclick="toggleAccordion('day5')">
+                    <div class="flex items-center gap-4">
+                        <div class="w-12 h-12 rounded-2xl bg-orange-500 text-white flex flex-col items-center justify-center font-bold leading-none shrink-0 shadow-md">
+                            <span class="text-sm font-normal">จ.</span>
+                            <span class="text-lg">01</span>
+                        </div>
+                        <div>
+                            <h3 class="font-bold text-lg text-orange-900 line-clamp-1">🌊 เส้นทางสายโรแมนติก Kamakura - Enoshima</h3>
+                            <p class="text-orange-600/70 text-sm">มิถุนายน 2569 • ภารกิจล่าแสงเย็น</p>
+                        </div>
+                    </div>
+                    <i class="fa-solid fa-chevron-down text-orange-400 transition-transform duration-300" id="icon-day5"></i>
+                </div>
+                <div id="day5" class="p-6 timeline-line relative hidden">
+                    
+                    <div class="bg-slate-50 text-slate-600 text-sm p-3 rounded-xl mb-6 text-center italic">
+                        "ตัดตลาดปลาเช้าออกเพื่อให้ร่างกายได้พักผ่อนเต็มที่ เริ่มเดินทางสายๆ แบบชิลล์ๆ"
+                    </div>
+
+                    <div class="relative z-10 flex gap-4 md:gap-6 mb-6">
+                        <div class="w-12 shrink-0 text-right pt-1"><span class="font-semibold text-slate-800">09:30</span></div>
+                        <div class="w-4 h-4 rounded-full bg-slate-300 border-4 border-white shadow-sm mt-1.5 shrink-0 z-10 relative -left-[1.3rem] md:-left-[1.6rem]"></div>
+                        <div class="pb-2 w-full">
+                            <h4 class="font-bold text-lg text-slate-800 mb-1">มุ่งหน้าสู่คามะคุระ</h4>
+                            <p class="text-slate-600 text-sm mt-1">นั่งรถไฟจาก JR Ueno (ต่อสายที่ Shimbashi) ➔ ยิงยาวด้วยสาย JR Yokosuka Line ลงสถานี <strong>Kita-Kamakura</strong> <span class="bg-yellow-100 text-yellow-700 px-1.5 py-0.5 rounded text-xs ml-1 font-medium whitespace-nowrap">IC 🟡</span></p>
+                        </div>
+                    </div>
+
+                    <div class="relative z-10 flex gap-4 md:gap-6 mb-6">
+                        <div class="w-12 shrink-0 text-right pt-1"><span class="font-semibold text-slate-800">11:00</span></div>
+                        <div class="w-4 h-4 rounded-full bg-blue-300 border-4 border-white shadow-sm mt-1.5 shrink-0 z-10 relative -left-[1.3rem] md:-left-[1.6rem]"></div>
+                        <div class="pb-2 w-full">
+                            <h4 class="font-bold text-lg text-slate-800 mb-1"><a href="https://www.google.com/maps/search/?api=1&query=Meigetsu-in" target="_blank" class="hover:text-brand-500 hover:underline inline-flex items-center gap-1">วัดไฮเดรนเยีย Meigetsu-in <i class="fa-solid fa-map-location-dot text-xs text-brand-500"></i></a></h4>
+                            <p class="text-slate-600 text-sm mt-1">เดินชมและสแนปภาพทางเดินดอกไฮเดรนเยียสีน้ำเงิน (Ajisai) อันเป็นเอกลักษณ์</p>
+                        </div>
+                    </div>
+
+                    <div class="relative z-10 flex gap-4 md:gap-6 mb-6">
+                        <div class="w-12 shrink-0 text-right pt-1"><span class="font-semibold text-slate-800">12:15</span></div>
+                        <div class="w-4 h-4 rounded-full bg-slate-300 border-4 border-white shadow-sm mt-1.5 shrink-0 z-10 relative -left-[1.3rem] md:-left-[1.6rem]"></div>
+                        <div class="pb-2 w-full">
+                            <h4 class="font-bold text-lg text-slate-800 mb-1">ตัวเมือง Kamakura & โซน Hase</h4>
+                            <p class="text-slate-600 text-sm mt-1">
+                                นั่ง JR ต่อ 1 สถานีลงสถานี Kamakura ซื้อตั๋ว <strong>Enoden One-day Pass</strong> แวะ<a href="https://www.google.com/maps/search/?api=1&query=Komachi-dori" target="_blank" class="hover:text-brand-500 hover:underline inline-flex items-center gap-1">ถนน Komachi-dori <i class="fa-solid fa-map-location-dot text-xs text-brand-500"></i></a><br><br>
+                                <strong>13:30 น.</strong> นั่ง Enoden ลงสถานี Hase ถ่ายรูปพระใหญ่ดั้งเดิม สแนปหน้าร้านตัดผมสุดวินเทจ <a href="https://www.google.com/maps/search/?api=1&query=Tanaka+Barber+Shop+Kamakura" target="_blank" class="hover:text-brand-500 hover:underline inline-flex items-center gap-1">Tanaka Barber Shop <i class="fa-solid fa-map-location-dot text-xs text-brand-500"></i></a>
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="relative z-10 flex gap-4 md:gap-6 mb-6">
+                        <div class="w-12 shrink-0 text-right pt-1"><span class="font-semibold text-slate-800">14:30</span></div>
+                        <div class="w-4 h-4 rounded-full bg-brand-500 border-4 border-white shadow-sm mt-1.5 shrink-0 z-10 relative -left-[1.3rem] md:-left-[1.6rem]"></div>
+                        <div class="pb-2 w-full">
+                            <h4 class="font-bold text-lg text-brand-600 mb-1"><i class="fa-solid fa-utensils mr-1"></i> มื้อบ่ายริมทางรถไฟ</h4>
+                            <p class="text-slate-600 text-sm mt-1">ทานชุดข้าวหน้าปลาแห้งย่างถ่านที่ร้าน <a href="https://www.google.com/maps/search/?api=1&query=Yoridokoro+Kamakura" target="_blank" class="hover:text-brand-500 hover:underline inline-flex items-center gap-1"><strong>Yoridokoro</strong> (สถานี Inamuragasaki) <i class="fa-solid fa-map-location-dot text-xs text-brand-500"></i></a> ชมรถไฟวิ่งผ่านหน้าต่าง</p>
+                        </div>
+                    </div>
+
+                    <div class="relative z-10 flex gap-4 md:gap-6 mb-6">
+                        <div class="w-12 shrink-0 text-right pt-1"><span class="font-semibold text-slate-800">15:45</span></div>
+                        <div class="w-4 h-4 rounded-full bg-slate-300 border-4 border-white shadow-sm mt-1.5 shrink-0 z-10 relative -left-[1.3rem] md:-left-[1.6rem]"></div>
+                        <div class="pb-2 w-full">
+                            <h4 class="font-bold text-lg text-slate-800 mb-1">สตรีทเลียบชายทะเล</h4>
+                            <p class="text-slate-600 text-sm mt-1">นั่ง Enoden ลงสถานี Kamakurakoko-mae ถ่ายรูปจุดตัดรถไฟ <a href="https://www.google.com/maps/search/?api=1&query=Kamakurakoko-mae+Station" target="_blank" class="hover:text-brand-500 hover:underline inline-flex items-center gap-1"><strong>Slam Dunk</strong> <i class="fa-solid fa-map-location-dot text-xs text-brand-500"></i></a> และ<a href="https://www.google.com/maps/search/?api=1&query=Inamuragasaki" target="_blank" class="hover:text-brand-500 hover:underline inline-flex items-center gap-1">แหลม Inamuragasaki <i class="fa-solid fa-map-location-dot text-xs text-brand-500"></i></a> ช่วงแดดร่มลมตก</p>
+                        </div>
+                    </div>
+
+                    <!-- Sunset Mission Box -->
+                    <div class="relative z-10 flex gap-4 md:gap-6 mb-6">
+                        <div class="w-12 shrink-0 text-right pt-1"><span class="font-semibold text-orange-600">17:15</span></div>
+                        <div class="w-4 h-4 rounded-full bg-orange-500 border-4 border-white shadow-sm mt-1.5 shrink-0 z-10 relative -left-[1.3rem] md:-left-[1.6rem]"></div>
+                        <div class="pb-2 w-full">
+                            <h4 class="font-bold text-lg text-orange-600 mb-3 flex items-center gap-2"><i class="fa-solid fa-sun"></i> ภารกิจ Sunset Mission (<a href="https://www.google.com/maps/search/?api=1&query=Enoshima" target="_blank" class="hover:text-brand-500 hover:underline inline-flex items-center gap-1">เกาะ Enoshima <i class="fa-solid fa-map-location-dot text-xs text-brand-500"></i></a>)</h4>
+                            
+                            <div class="bg-gradient-to-br from-orange-50 to-rose-50 border border-orange-200 rounded-2xl p-4 md:p-5 shadow-sm">
+                                <ul class="space-y-3 text-sm text-slate-800">
+                                    <li class="flex gap-3">
+                                        <div class="font-bold text-orange-700 w-12 shrink-0">17:15</div>
+                                        <div>นั่ง Enoden ลงสถานี Enoshima เดินเข้าเกาะ ใช้บันไดเลื่อน Escar ขึ้นสู่ยอดเกาะ</div>
+                                    </li>
+                                    <li class="flex gap-3">
+                                        <div class="font-bold text-orange-700 w-12 shrink-0">17:40</div>
+                                        <div>เดินลัดลงลานหินด้านหลัง ถ่ายรูปภูมิประเทศลานหินสะท้อนน้ำที่ <a href="https://www.google.com/maps/search/?api=1&query=Chigogafuchi+Abyss" target="_blank" class="hover:text-brand-500 hover:underline inline-flex items-center gap-1"><strong>Chigogafuchi Abyss</strong> <i class="fa-solid fa-map-location-dot text-xs text-brand-500"></i></a> ช่วง Pre-sunset</div>
+                                    </li>
+                                    <li class="flex gap-3 bg-white/60 p-2 rounded-lg border border-orange-100 shadow-sm mt-2">
+                                        <div class="font-bold text-red-600 w-12 shrink-0 flex items-center"><i class="fa-solid fa-camera mr-1"></i> 18:25</div>
+                                        <div><strong>[สำคัญมาก]</strong> เดินย้อนกลับมาประจำจุดที่ทางเดินชายฝั่ง <a href="https://www.google.com/maps/search/?api=1&query=Enoshima+West+Promenade" target="_blank" class="hover:text-brand-500 hover:underline inline-flex items-center gap-1"><strong>West Promenade ก่อน 18:30 น.</strong> <i class="fa-solid fa-map-location-dot text-xs text-brand-500"></i></a> ตั้งกล้องรอถ่ายภาพพระอาทิตย์ตกดินคู่ประภาคารและเรือใบ <span class="text-red-500 font-medium">(ดวงอาทิตย์ลับขอบฟ้าเป๊ะเวลา 18:51 น.)</span></div>
+                                    </li>
+                                </ul>
+                            </div>
+                            
+                            <div class="mt-3 bg-orange-50 border border-orange-100 rounded-xl p-3 text-sm text-slate-700 flex gap-2">
+                                <i class="fa-solid fa-flag text-orange-500 mt-0.5"></i>
+                                <div><strong class="text-orange-700 block mb-1">ตัวเลือกเสริมบนเกาะ:</strong> Enoshima Pudding, เครป Crepe stand honey, พัก arrows cafe</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="relative z-10 flex gap-4 md:gap-6">
+                        <div class="w-12 shrink-0 text-right pt-1"><span class="font-semibold text-slate-800">19:30</span></div>
+                        <div class="w-4 h-4 rounded-full bg-slate-300 border-4 border-white shadow-sm mt-1.5 shrink-0 z-10 relative -left-[1.3rem] md:-left-[1.6rem]"></div>
+                        <div class="pb-2 w-full">
+                            <h4 class="font-bold text-lg text-slate-800 mb-1">เดินทางกลับโตเกียว</h4>
+                            <p class="text-slate-600 text-sm mt-1">เดินออกจากเกาะไปสถานี Fujisawa ต่อสาย JR Ueno-Tokyo Line วิ่งยาวรวดเดียวตรงกลับสู่สถานี JR Ueno <span class="bg-yellow-100 text-yellow-700 px-1.5 py-0.5 rounded text-xs ml-1 font-medium whitespace-nowrap">IC ~1,040¥</span></p>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- Day 6 -->
+            <div class="bg-white rounded-3xl shadow-sm border border-slate-100 overflow-hidden">
+                <div class="bg-slate-50 p-6 border-b border-slate-100 cursor-pointer flex justify-between items-center" onclick="toggleAccordion('day6')">
+                    <div class="flex items-center gap-4">
+                        <div class="w-12 h-12 rounded-2xl bg-brand-500 text-white flex flex-col items-center justify-center font-bold leading-none shrink-0 shadow-md">
+                            <span class="text-sm font-normal">อ.</span>
+                            <span class="text-lg">02</span>
+                        </div>
+                        <div>
+                            <h3 class="font-bold text-lg text-slate-800 line-clamp-1">ไฮเดรนเยียกลางกรุง & เดินทางกลับ</h3>
+                            <p class="text-slate-500 text-sm">มิถุนายน 2569</p>
+                        </div>
+                    </div>
+                    <i class="fa-solid fa-chevron-down text-slate-400 transition-transform duration-300" id="icon-day6"></i>
+                </div>
+                <div id="day6" class="p-6 timeline-line relative hidden">
+                    
+                    <div class="relative z-10 flex gap-4 md:gap-6 mb-6">
+                        <div class="w-12 shrink-0 text-right pt-1"><span class="font-semibold text-slate-800">09:30</span></div>
+                        <div class="w-4 h-4 rounded-full bg-slate-300 border-4 border-white shadow-sm mt-1.5 shrink-0 z-10 relative -left-[1.3rem] md:-left-[1.6rem]"></div>
+                        <div class="pb-2 w-full">
+                            <h4 class="font-bold text-lg text-slate-800 mb-1">ชมดอกไฮเดรนเยีย</h4>
+                            <p class="text-slate-600 text-sm mt-1">เดินจากโรงแรมไปชมดอกรอบ<a href="https://www.google.com/maps/search/?api=1&query=Shinobazu+Pond" target="_blank" class="hover:text-brand-500 hover:underline inline-flex items-center gap-1">สระ Shinobazu <i class="fa-solid fa-map-location-dot text-xs text-brand-500"></i></a> ใน<a href="https://www.google.com/maps/search/?api=1&query=Ueno+Park" target="_blank" class="hover:text-brand-500 hover:underline inline-flex items-center gap-1">สวน Ueno Park <i class="fa-solid fa-map-location-dot text-xs text-brand-500"></i></a> ใกล้ที่พัก</p>
+                        </div>
+                    </div>
+
+                    <div class="relative z-10 flex gap-4 md:gap-6 mb-6">
+                        <div class="w-12 shrink-0 text-right pt-1"><span class="font-semibold text-slate-800">10:40</span></div>
+                        <div class="w-4 h-4 rounded-full bg-slate-300 border-4 border-white shadow-sm mt-1.5 shrink-0 z-10 relative -left-[1.3rem] md:-left-[1.6rem]"></div>
+                        <div class="pb-2 w-full">
+                            <h4 class="font-bold text-lg text-slate-800 mb-1">Check-out</h4>
+                            <p class="text-slate-600 text-sm mt-1">เช็คเอาต์ที่โรงแรม ลากกระเป๋ามาสแตนด์บายที่<a href="https://www.google.com/maps/search/?api=1&query=Keisei+Ueno+Station" target="_blank" class="hover:text-brand-500 hover:underline inline-flex items-center gap-1">สถานี Keisei Ueno <i class="fa-solid fa-map-location-dot text-xs text-brand-500"></i></a></p>
+                        </div>
+                    </div>
+                    
+                    <div class="relative z-10 flex gap-4 md:gap-6">
+                        <div class="w-12 shrink-0 text-right pt-1"><span class="font-semibold text-slate-800">12:00</span></div>
+                        <div class="w-4 h-4 rounded-full bg-brand-500 border-4 border-white shadow-sm mt-1.5 shrink-0 z-10 relative -left-[1.3rem] md:-left-[1.6rem]"></div>
+                        <div class="pb-2 w-full">
+                            <h4 class="font-bold text-lg text-slate-800 mb-2 flex items-center gap-2"><i class="fa-solid fa-plane text-slate-400"></i> เดินทางสู่สนามบิน</h4>
+                            <div class="bg-slate-50 p-4 rounded-xl border border-slate-100 text-sm text-slate-600 space-y-2">
+                                <p><strong>🚆 รถไฟ:</strong> นั่งรถไฟด่วน Keisei Skyliner รอบเที่ยงตรง (12:00 น.) ยิงยาวตรงสู่สนามบินนาริตะ (NRT)</p>
+                                <p><strong>✈️ เที่ยวบิน:</strong> เช็คอินตั๋วเครื่องบินเที่ยวบิน <strong>ZG051</strong> เดินทางกลับประเทศไทยโดยสวัสดิภาพ</p>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+        
+        <footer class="mt-16 mb-8 text-center text-slate-400 text-sm flex flex-col items-center justify-center gap-2">
+            <p>Have a wonderful and safe trip! 🇯🇵</p>
+            <div class="w-12 h-1 bg-slate-200 rounded-full mt-2"></div>
+        </footer>
+    </main>
+
+    <script>
+        // Accordion Toggle Logic
+        function toggleAccordion(id) {
+            const element = document.getElementById(id);
+            const icon = document.getElementById('icon-' + id);
+            
+            if (element.classList.contains('hidden')) {
+                element.classList.remove('hidden');
+                element.classList.add('block');
+                icon.style.transform = 'rotate(180deg)';
+            } else {
+                element.classList.remove('block');
+                element.classList.add('hidden');
+                icon.style.transform = 'rotate(0deg)';
+            }
+        }
+
+        // Initially open Day 1 and Day 3 (as examples) when loaded on large screens, keep others closed
+        window.addEventListener('DOMContentLoaded', () => {
+            const iconDay1 = document.getElementById('icon-day1');
+            if(iconDay1) iconDay1.style.transform = 'rotate(180deg)';
+        });
+
+        // Copy URL Logic with custom Toast (No alerts)
+        function copyUrl() {
+            // Create a dummy input to copy the current URL
+            const dummy = document.createElement('input');
+            const text = window.location.href;
+            document.body.appendChild(dummy);
+            dummy.value = text;
+            dummy.select();
+            
+            try {
+                // Fallback for older browsers or if clipboard API fails
+                document.execCommand('copy');
+                showToast("คัดลอกลิ้งก์สำหรับแชร์เรียบร้อยแล้ว!");
+            } catch (err) {
+                // Modern Clipboard API attempt
+                navigator.clipboard.writeText(text).then(() => {
+                    showToast("คัดลอกลิ้งก์สำหรับแชร์เรียบร้อยแล้ว!");
+                }).catch(err => {
+                    showToast("ไม่สามารถคัดลอกได้ กรุณาคัดลอก URL ด้านบน");
+                });
+            }
+            
+            document.body.removeChild(dummy);
+        }
+
+        // Custom Toast Notification Function
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            const toastMessage = document.getElementById('toast-message');
+            
+            toastMessage.textContent = message;
+            
+            // Show toast
+            toast.classList.remove('opacity-0', '-translate-y-4');
+            toast.classList.add('opacity-100', 'translate-y-0');
+            
+            // Hide after 3 seconds
+            setTimeout(() => {
+                toast.classList.remove('opacity-100', 'translate-y-0');
+                toast.classList.add('opacity-0', '-translate-y-4');
+            }, 3000);
+        }
+    </script>
+</body>
+</html>
